@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-cream: #fffbf5;
+  --color-sand: #f4e8da;
+  --color-coral: #e55b47;
+  --color-coral-dark: #cc4633;
+  --color-gold: #e5a93b;
+  --color-cocoa: #2a211c;
+  --color-cocoa-muted: #6e5d55;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-cocoa);
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(229, 169, 59, 0.14), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(229, 91, 71, 0.12), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(244, 232, 218, 0.7), transparent 55%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes envelopePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(16px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) rotate(0deg) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(110px) rotate(220deg) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-envelope-pop {
+  animation: envelopePop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.confetti-piece {
+  animation: confettiFall 2.2s ease-out forwards;
+}
